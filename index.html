@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 집 거실에 걸어보기 | 스튜디오 아이엠</title>
+<style>
+:root{--bg:#f5f1ea;--card:#fffdf9;--ink:#2a2521;--sub:#857a6e;--line:#e4dccf;--accent:#7b5b3e;--accent-ink:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+header{max-width:1500px;margin:0 auto;padding:28px 24px 14px}
+.brand{font-size:12px;letter-spacing:.28em;color:var(--sub);text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-.02em}
+.lead{margin:0;color:var(--sub);font-size:14.5px;line-height:1.6}
+main{max-width:1500px;margin:0 auto;padding:8px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+.viewer{position:sticky;top:14px}
+.stage-wrap{position:relative;width:100%;overflow:hidden;border-radius:14px;background:#d9cfc0;box-shadow:0 18px 50px -24px rgba(60,40,20,.45)}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.stage img.bg{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .45s ease}
+#wall{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.frame{position:absolute;isolation:isolate}
+.frame .body{position:absolute;inset:0;border-style:solid;border-width:0}
+.frame .step{width:100%;height:100%;border-style:solid;border-width:0}
+.frame .mat{width:100%;height:100%;background:#f4f1ea}
+.frame .pic{position:relative;width:100%;height:100%;overflow:hidden;background:#ddd}
+.frame .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.frame .inshadow{position:absolute;inset:0;pointer-events:none}
+.frame .shade{position:absolute;inset:0;mix-blend-mode:multiply;background-repeat:no-repeat;background-blend-mode:multiply;transition:background-color .45s ease}
+.fr-bezel .body,.fr-box .body{border-color:#dcc199 #b99a6b #a88a5d #cbad80}
+.fr-box .step{border-color:#9b7e55 #c6a87b #d2b78c #ad8f63}
+.fr-walnut .body{border-color:#81603f #5d412d #4f3726 #6f4f38}
+.fr-canvas .body{border-color:#40342e #2a211d #221a17 #352a25}
+.fr-canvas .step{border-color:#131010}
+.fr-graymat .body{border-color:#646e6a #4a524f #3f4644 #565f5b}
+.fr-graymat .mat{background:#b1b1ac repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+.fr-diasec .body{border-radius:2px;overflow:hidden}
+.fr-diasec .gloss{position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.16) 30%,rgba(255,255,255,.03) 41%,rgba(255,255,255,0) 58%,rgba(255,255,255,.09) 66%,rgba(255,255,255,0) 74%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.caption{margin-top:12px;font-size:13.5px;color:var(--sub);line-height:1.65}
+.caption b{color:var(--ink);font-weight:600}
+.notice{display:none;margin-top:8px;padding:9px 12px;border-radius:9px;background:#fbf0dc;color:#7a5a1e;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 18px}
+.group{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.group:last-child{border-bottom:0;padding-bottom:0}
+.group h2{margin:0 0 9px;font-size:12.5px;font-weight:600;color:var(--sub);letter-spacing:.02em}
+.group h2 span{float:right;font-weight:500;color:var(--accent)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-width:62px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.seg button:hover{border-color:var(--accent)}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg.grid2 button{flex:1 1 46%}
+.seg.grid4 button{flex:1 1 21%;min-width:0;padding:9px 4px}
+.hint{margin:8px 0 0;font-size:12px;color:var(--sub);line-height:1.5}
+footer{max-width:1500px;margin:0 auto;padding:0 24px 40px;font-size:12px;color:var(--sub);line-height:1.6}
+@media (max-width:980px){main{grid-template-columns:1fr}.viewer{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Studio IM · 가족사진</div>
+  <h1>우리 집 거실에 걸어보기</h1>
+  <p class="lead">거실 크기와 가족 구성, 액자를 골라 보세요. 실제 치수 비율 그대로 벽에 걸린 모습을 보여드립니다.</p>
+</header>
+<main>
+  <section class="viewer">
+    <div class="stage-wrap" id="wrap">
+      <div class="stage" id="stage">
+        <img class="bg" id="bgA" alt="">
+        <img class="bg" id="bgB" alt="" style="opacity:0">
+        <div id="wall"></div>
+      </div>
+    </div>
+    <div class="caption" id="caption"></div>
+    <div class="notice" id="notice"></div>
+  </section>
+  <aside class="panel" id="panel"></aside>
+</main>
+<footer>거실 이미지는 평형별 예시이며, 액자 크기는 천장고 2.3~2.5m 기준으로 환산해 표시합니다. 실제 공간에 따라 체감은 달라질 수 있습니다.</footer>
+
+<script src="data.js"></script>
+<script>
+const D = window.SIM_DATA, LM = D.lm, U = 6;
+const WW = (LM.x1 - LM.x0) * U, WH = (LM.y1 - LM.y0) * U;
+const $ = id => document.getElementById(id);
+
+const FRAMES = {
+  diasec:  {name:'디아섹 (아크릴)', fw:0,   depth:1.5},
+  canvas:  {name:'캔버스 액자',      fw:1.0, gap:0.5, depth:1.2},
+  bezel:   {name:'베젤 액자 (오크)', fw:1.6, depth:1},
+  walnut:  {name:'원목 매트 액자',   fw:2.4, mat:0.15, depth:1},
+  graymat: {name:'그레이 매트 액자', fw:2.6, mat:0.085, depth:1.1},
+  box:     {name:'오크 박스 액자',   fw:2.2, step:1.6, depth:1.4},
+};
+// 액자 크기(cm, 긴 변 × 짧은 변). 첫 번째가 메인 액자.
+const PKGS = {
+  start:   {name:'스타트',   tiers:{s:[[35,28]], m:[[35,28]], l:[[35,28]]}},
+  casual:  {name:'캐주얼',   tiers:{s:[[35,28]], m:[[51,41]], l:[[82,61]]}},
+  premium: {name:'프리미엄', tiers:{s:[[61,51],[36,28],[36,28]], m:[[81,61],[51,41],[25,20],[25,20]], l:[[102,76],[51,41],[51,41],[36,28]]}},
+  single:  {name:'단품 크기'},
+};
+const SINGLES = {'16x20':[51,41],'20x24':[61,51],'24x32':[81,61],'30x40':[102,76],'38x52':[132,97]};
+const TIERS = {s:'소가족', m:'중가족', l:'대가족'};
+const TIMES = {'10':'오전 10시','13':'오후 1시','19':'저녁 7시'};
+const OUTFITS = {casual:'캐주얼', formal:'정장'};
+const COUNTS = [2,4,6,8,10,12,16,20];
+// 인원·의상별 사진 (첫 장이 메인). 10명 이상은 샘플이 없어 8인 세트를 쓴다.
+const SETS = {
+  casual:{2:['052','056','057','052'],4:['054','066','052','056'],6:['062','052','054','066'],8:['003','052','054','066']},
+  formal:{2:['001','033','010','001'],4:['024','001','033','010'],6:['059','001','024','033'],8:['019','001','024','059']},
+};
+const SHADOW = {
+  '10': d => `${1.3*d*U}px ${1.1*d*U}px ${3*d*U}px rgba(70,45,20,.26), ${.3*U}px ${.35*U}px ${.6*U}px rgba(50,30,10,.34)`,
+  '13': d => `${.3*d*U}px ${1.5*d*U}px ${3.2*d*U}px rgba(60,45,30,.24), 0 ${.4*U}px ${.7*U}px rgba(40,30,20,.3)`,
+  '19': d => `0 ${1.9*d*U}px ${4*d*U}px rgba(35,18,5,.4), 0 ${.5*U}px ${.8*U}px rgba(25,12,0,.42)`,
+};
+
+const state = {room:'30', count:4, time:'13', outfit:'casual', frame:'bezel', pkg:'premium', single:'24x32'};
+const tierOf = n => n <= 4 ? 's' : n <= 8 ? 'm' : 'l';
+const inch = cm => Math.round(cm / 2.54);
+
+function sizes(){
+  if (state.pkg === 'single') return [SINGLES[state.single]];
+  return PKGS[state.pkg].tiers[tierOf(state.count)];
+}
+function photos(){
+  const set = SETS[state.outfit];
+  return set[Math.min(state.count, 8)];
+}
+
+// 메인은 왼쪽, 나머지는 오른쪽에 세로 단으로 쌓는다 (매장 벽 배치 방식)
+function layout(){
+  const sz = sizes(), ph = photos(), gap = 8, items = [];
+  sz.forEach((s, i) => {
+    const land = D.photos[ph[i % ph.length]] >= 1;
+    items.push({w: land ? s[0] : s[1], h: land ? s[1] : s[0], photo: ph[i % ph.length], label: s});
+  });
+  const main = items[0], cols = [];
+  let col = null;
+  const limit = Math.max(main.h * 1.5, 60);
+  items.slice(1).forEach(it => {
+    if (!col || col.h + gap + it.h > limit) { col = {w:0, h:0, items:[]}; cols.push(col); }
+    col.h += (col.items.length ? gap : 0) + it.h; col.w = Math.max(col.w, it.w); col.items.push(it);
+  });
+  const totalW = main.w + cols.reduce((a, c) => a + gap + c.w, 0);
+  const totalH = Math.max(main.h, ...cols.map(c => c.h));
+  const panelH = D.rooms[state.room].panel[1];
+  const cy = Math.min(0, panelH / 2 - totalH / 2);     // 소파 위 25cm 선 아래로 내려가지 않게
+  let x = -totalW / 2;
+  main.x = x; main.y = cy - main.h / 2; x += main.w;
+  cols.forEach(c => {
+    x += gap; let y = cy - c.h / 2;
+    c.items.forEach(it => { it.x = x + (c.w - it.w) / 2; it.y = y; y += it.h + gap; });
+    x += c.w;
+  });
+  return items;
+}
+
+function el(cls, parent){ const d = document.createElement('div'); d.className = cls; if (parent) parent.appendChild(d); return d; }
+
+function frameEl(it){
+  const f = FRAMES[state.frame], room = D.rooms[state.room];
+  const left = (it.x - LM.x0) * U, top = (it.y - LM.y0) * U;
+  const fr = el('frame fr-' + state.frame);
+  Object.assign(fr.style, {left:left+'px', top:top+'px', width:it.w*U+'px', height:it.h*U+'px',
+    boxShadow: SHADOW[state.time](f.depth)});
+  if (state.frame === 'diasec') fr.style.borderRadius = '2px';
+  const body = el('body', fr);
+  body.style.borderWidth = f.fw * U + 'px';
+  let inner = body;
+  if (f.gap || f.step) { inner = el('step', body); inner.style.borderWidth = (f.gap || f.step) * U + 'px'; }
+  if (f.mat) { inner = el('mat', inner); inner.style.padding = f.mat * Math.min(it.w, it.h) * U + 'px'; }
+  const pic = el('pic', inner);
+  const img = new Image(); img.src = 'photos/p' + it.photo + '.jpg'; img.alt = '';
+  if (D.photos[it.photo] < 1) img.style.objectPosition = '50% 30%';
+  pic.appendChild(img);
+  const ins = el('inshadow', pic);
+  ins.style.boxShadow = `inset ${.5*U}px ${.7*U}px ${1.1*U}px rgba(0,0,0,${f.fw ? .3 : 0}), inset 0 0 0 1px rgba(0,0,0,.12)`;
+  if (f.mat) el('inshadow', inner).style.boxShadow = `inset ${.6*U}px ${.8*U}px ${1.4*U}px rgba(0,0,0,.22)`;
+  if (state.frame === 'diasec') el('gloss', body);
+  const sh = el('shade', fr), t = room.tint[state.time].map(v => Math.round(v * 255));
+  Object.assign(sh.style, {backgroundColor:`rgb(${t})`, backgroundImage:`url(light/l${state.room}_${state.time}.png)`,
+    backgroundSize:`${WW}px ${WH}px`, backgroundPosition:`${-left}px ${-top}px`});
+  return fr;
+}
+
+let front = 'bgA';
+function setBg(){
+  const src = `rooms/r${state.room}_${state.time}.jpg`;
+  const cur = $(front);
+  if (cur.dataset.src === src) return;
+  const next = $(front === 'bgA' ? 'bgB' : 'bgA');
+  next.onload = () => { next.style.opacity = 1; cur.style.opacity = 0; front = next.id; };
+  next.dataset.src = src; next.src = src;
+}
+function setWall(){
+  const [a,b,c,d,e,f,g,h,i] = D.rooms[state.room].H[state.time], x0 = LM.x0, y0 = LM.y0;
+  const m = [a/U, d/U, 0, g/U,  b/U, e/U, 0, h/U,  0,0,1,0,  a*x0+b*y0+c, d*x0+e*y0+f, 0, g*x0+h*y0+i];
+  const w = $('wall');
+  w.style.width = WW + 'px'; w.style.height = WH + 'px';
+  w.style.transform = `matrix3d(${m.join(',')})`;
+}
+function fit(){
+  const [sw, sh] = D.rooms[state.room].size, wrap = $('wrap'), s = wrap.clientWidth / sw;
+  wrap.style.height = sh * s + 'px';
+  Object.assign($('stage').style, {width: sw+'px', height: sh+'px', transform:`scale(${s})`});
+}
+function caption(items){
+  const room = D.rooms[state.room];
+  const list = items.map(it => `${inch(it.label[0])}×${inch(it.label[1])}인치(${it.label[0]}×${it.label[1]}cm)`);
+  const counts = {}; list.forEach(s => counts[s] = (counts[s] || 0) + 1);
+  const txt = Object.entries(counts).map(([s, n]) => `${s} ${n}점`).join(' + ');
+  const pk = state.pkg === 'single' ? '단품' : `${PKGS[state.pkg].name} · ${TIERS[tierOf(state.count)]}`;
+  $('caption').innerHTML = `<b>${room.label} 거실 · ${TIMES[state.time]}</b> — ${pk} · ${FRAMES[state.frame].name}<br>${txt}`;
+  const n = $('notice');
+  if (state.count > 8) { n.style.display = 'block'; n.textContent = `${state.count}명 샘플 사진은 준비 중이라 8인 가족 사진으로 보여드립니다. 액자 구성은 대가족 기준입니다.`; }
+  else n.style.display = 'none';
+}
+function render(){
+  fit(); setBg(); setWall();
+  const items = layout(), wall = $('wall');
+  wall.replaceChildren(...items.map(frameEl));
+  caption(items);
+}
+
+function seg(title, key, opts, cls, side){
+  const g = el('group', $('panel'));
+  const h = document.createElement('h2'); h.textContent = title; g.appendChild(h);
+  if (side) { const s = document.createElement('span'); s.id = 'side-' + key; h.appendChild(s); }
+  const box = el('seg ' + (cls || ''), g); box.dataset.key = key;
+  opts.forEach(([v, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.v = v;
+    b.onclick = () => { state[key] = typeof state[key] === 'number' ? +v : v; sync(); render(); };
+    box.appendChild(b);
+  });
+  return g;
+}
+function sync(){
+  document.querySelectorAll('.seg').forEach(box => box.querySelectorAll('button').forEach(b =>
+    b.classList.toggle('on', String(state[box.dataset.key]) === b.dataset.v)));
+  $('side-count').textContent = TIERS[tierOf(state.count)];
+  $('single-group').style.display = state.pkg === 'single' ? '' : 'none';
+}
+seg('거실 크기', 'room', Object.entries(D.rooms).map(([k, r]) => [k, r.label]), 'grid4');
+seg('가족 인원', 'count', COUNTS.map(n => [n, n + '명']), 'grid4', true);
+seg('햇빛 · 시간대', 'time', Object.entries(TIMES));
+seg('가족 의상', 'outfit', Object.entries(OUTFITS));
+seg('액자 종류', 'frame', Object.entries(FRAMES).map(([k, f]) => [k, f.name]), 'grid2');
+seg('패키지', 'pkg', Object.entries(PKGS).map(([k, p]) => [k, p.name]), 'grid2');
+const sg = seg('액자 크기 (인치)', 'single', Object.keys(SINGLES).map(k => [k, k.replace('x', '×')]));
+sg.id = 'single-group';
+const hint = document.createElement('p'); hint.className = 'hint';
+hint.textContent = '패키지 액자 구성은 가족 인원(소·중·대가족)에 따라 자동으로 바뀝니다.';
+sg.previousSibling.appendChild(hint);
+sync(); render();
+window.addEventListener('resize', fit);
+</script>
+</body>
+</html>
